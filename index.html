@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CarteiraX | Investimentos Globais</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0b1120 0%, #0a0f1c 100%);
+            color: #e2e8f0;
+            padding: 24px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #c0ffb0, #22c55e, #3b82f6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header p {
+            color: #94a3b8;
+            margin-top: 8px;
+            font-size: 0.95rem;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            padding: 24px 28px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            border-color: rgba(34, 197, 94, 0.5);
+        }
+
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 5px solid #22c55e;
+            padding-left: 16px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            align-items: flex-end;
+        }
+
+        .field {
+            flex: 1;
+            min-width: 130px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: #9ca3af;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            background: #0f172a;
+            border: 1px solid #334155;
+            padding: 12px 16px;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.9rem;
+            width: 100%;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #22c55e;
+            box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.3);
+        }
+
+        button {
+            background: linear-gradient(105deg, #22c55e, #16a34a);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(34, 197, 94, 0.2);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 10px 20px -5px #22c55e40;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #22c55e;
+            box-shadow: none;
+            color: #22c55e;
+        }
+
+        .btn-outline:hover {
+            background: #22c55e20;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-btn {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            background: #334155;
+        }
+
+        .filter-btn.active {
+            background: #22c55e;
+            color: #0f172a;
+            border-color: #22c55e;
+        }
+
+        .empresa-item {
+            background: #0f172a;
+            border-radius: 24px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #22c55e;
+            transition: all 0.2s;
+        }
+
+        .empresa-item:hover {
+            background: #1e293b;
+            transform: scale(1.01);
+        }
+
+        .info-left strong {
+            font-size: 1.2rem;
+            color: #facc15;
+        }
+
+        .info-details {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 6px;
+        }
+
+        .info-right {
+            text-align: right;
+        }
+
+        .dy-badge {
+            background: #22c55e20;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: #86efac;
+        }
+
+        .remove-btn {
+            background: #7f1a1a80;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 40px;
+            font-size: 12px;
+            margin-top: 6px;
+            cursor: pointer;
+        }
+
+        .total-card {
+            background: linear-gradient(110deg, #1e293b, #0f172a);
+            border-radius: 32px;
+            padding: 16px 24px;
+            margin-top: 20px;
+            text-align: center;
+            border: 1px solid #22c55e40;
+        }
+
+        .total-values {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .total-values span {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #22c55e;
+        }
+
+        .suggestions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .suggestions-grid::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .suggestions-grid::-webkit-scrollbar-track {
+            background: #1e293b;
+            border-radius: 10px;
+        }
+
+        .suggestions-grid::-webkit-scrollbar-thumb {
+            background: #22c55e;
+            border-radius: 10px;
+        }
+
+        .suggestion-card {
+            background: #0f172a;
+            border-radius: 24px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #2d3a5e;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .suggestion-card:hover {
+            border-color: #22c55e;
+            background: #1a253c;
+            transform: translateY(-3px);
+        }
+
+        .fav-star {
+            font-size: 1.6rem;
+            background: none;
+            padding: 4px;
+            box-shadow: none;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .search-wrapper {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-wrapper input {
+            flex: 3;
+        }
+
+        .origin-badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-left: 8px;
+            background: #3b82f620;
+            color: #93c5fd;
+        }
+
+        .origin-badge.internacional {
+            background: #f59e0b20;
+            color: #fcd34d;
+        }
+
+        @media (max-width: 700px) {
+            .card {
+                padding: 18px;
+            }
+            .total-values span {
+                font-size: 1.3rem;
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        .stats-info {
+            font-size: 0.8rem;
+            margin-top: 12px;
+            color: #5b6e8c;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>⚡ CarteiraX</h1>
+        <p>DY projetado | Ações Brasil + Internacional | +100 ativos | Controle total</p>
+    </div>
+
+    <div class="card">
+        <h2>➕ Adicionar Ativo</h2>
+        <div class="input-group">
+            <div class="field">
+                <label>🏢 Ativo</label>
+                <input type="text" id="nome" placeholder="PETR4, AAPL, MXRF11" autocomplete="off">
+            </div>
+            <div class="field">
+                <label>💰 Valor Investido (R$)</label>
+                <input type="number" id="valor" placeholder="0,00" step="any">
+            </div>
+            <div class="field">
+                <label>📊 Preço (R$/US$)</label>
+                <input type="number" id="preco" placeholder="Preço atual" step="any">
+            </div>
+            <div class="field">
+                <label>💧 DY (%) anual</label>
+                <input type="number" id="dy" placeholder="Ex: 8.5" step="any">
+            </div>
+            <div class="field">
+                <label>🔄 Rendimento</label>
+                <select id="tipo">
+                    <option value="mensal">📅 Mensal</option>
+                    <option value="anual">📆 Anual</option>
+                </select>
+            </div>
+            <div>
+                <button onclick="adicionarInvestimento()">✔️ Adicionar</button>
+            </div>
+        </div>
+        <div id="total" class="total-card"></div>
+    </div>
+
+    <div class="card">
+        <h2>📋 Minha Carteira</h2>
+        <div id="carteira"></div>
+    </div>
+
+    <div class="card">
+        <h2>🌍 Explorar Mercado Global</h2>
+        <div class="search-wrapper">
+            <input type="text" id="busca" placeholder="🔍 Buscar ativo (PETR4, AAPL, NVDA, MXRF11, VALE3...)" autocomplete="off">
+            <button onclick="resetBusca()" class="btn-outline">🔄 Mostrar todos</button>
+        </div>
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="setFiltro('todos', this)">🌐 Todos</button>
+            <button class="filter-btn" onclick="setFiltro('brasil', this)">🇧🇷 Brasil</button>
+            <button class="filter-btn" onclick="setFiltro('internacional', this)">🌎 Internacional</button>
+        </div>
+        <div id="sugestoes" class="suggestions-grid"></div>
+        <div class="stats-info" id="statsInfo"></div>
+    </div>
+</div>
+
+<script>
+    // ========== BASE DE DADOS COMPLETA COM +100 ATIVOS ==========
+    
+    // Empresas Brasileiras (Ações + FIIs)
+    const empresasBrasil = [
+        // Ações Brasileiras
+        { nome: "PETR4", setor: "Petróleo", preco: 38.42, dy: 14.7, origem: "brasil" },
+        { nome: "VALE3", setor: "Mineração", preco: 64.15, dy: 8.9, origem: "brasil" },
+        { nome: "ITUB4", setor: "Banco", preco: 33.27, dy: 7.2, origem: "brasil" },
+        { nome: "BBDC4", setor: "Banco", preco: 13.85, dy: 8.1, origem: "brasil" },
+        { nome: "BBAS3", setor: "Banco", preco: 52.30, dy: 9.4, origem: "brasil" },
+        { nome: "ABEV3", setor: "Bebidas", preco: 12.45, dy: 5.6, origem: "brasil" },
+        { nome: "WEGE3", setor: "Industrial", preco: 41.20, dy: 2.9, origem: "brasil" },
+        { nome: "RENT3", setor: "Locação", preco: 48.90, dy: 3.4, origem: "brasil" },
+        { nome: "EQTL3", setor: "Energia", preco: 31.75, dy: 8.2, origem: "brasil" },
+        { nome: "TAEE11", setor: "Energia", preco: 35.20, dy: 12.4, origem: "brasil" },
+        { nome: "CMIG4", setor: "Energia", preco: 11.30, dy: 13.8, origem: "brasil" },
+        { nome: "SUZB3", setor: "Papel", preco: 62.80, dy: 4.1, origem: "brasil" },
+        { nome: "RAIZ4", setor: "Energia", preco: 2.95, dy: 7.6, origem: "brasil" },
+        { nome: "PETZ3", setor: "Varejo", preco: 4.68, dy: 2.3, origem: "brasil" },
+        { nome: "GGBR4", setor: "Siderurgia", preco: 21.45, dy: 6.8, origem: "brasil" },
+        { nome: "CSNA3", setor: "Siderurgia", preco: 9.87, dy: 5.2, origem: "brasil" },
+        { nome: "ELET3", setor: "Energia", preco: 42.15, dy: 11.5, origem: "brasil" },
+        { nome: "JBSS3", setor: "Alimentos", preco: 28.90, dy: 4.9, origem: "brasil" },
+        { nome: "LREN3", setor: "Varejo", preco: 18.35, dy: 3.7, origem: "brasil" },
+        { nome: "MGLU3", setor: "Varejo", preco: 1.85, dy: 0.0, origem: "brasil" },
+        { nome: "VIIA3", setor: "Varejo", preco: 5.12, dy: 0.0, origem: "brasil" },
+        { nome: "AZUL4", setor: "Aviação", preco: 11.25, dy: 0.0, origem: "brasil" },
+        { nome: "GOL4", setor: "Aviação", preco: 6.45, dy: 0.0, origem: "brasil" },
+        { nome: "EMBR3", setor: "Aeroespacial", preco: 32.50, dy: 1.2, origem: "brasil" },
+        { nome: "KLBN11", setor: "Papel", preco: 22.80, dy: 5.5, origem: "brasil" },
+        { nome: "BRKM5", setor: "Química", preco: 24.15, dy: 3.8, origem: "brasil" },
+        { nome: "USIM5", setor: "Siderurgia", preco: 8.45, dy: 4.2, origem: "brasil" },
+        { nome: "GOAU4", setor: "Metalurgia", preco: 9.75, dy: 5.1, origem: "brasil" },
+        { nome: "HAPV3", setor: "Saúde", preco: 3.85, dy: 0.0, origem: "brasil" },
+        { nome: "RDOR3", setor: "Saúde", preco: 22.60, dy: 1.8, origem: "brasil" },
+        { nome: "FLRY3", setor: "Saúde", preco: 14.30, dy: 4.2, origem: "brasil" },
+        { nome: "PRIO3", setor: "Petróleo", preco: 45.80, dy: 6.5, origem: "brasil" },
+        { nome: "B3SA3", setor: "Financeiro", preco: 11.25, dy: 6.8, origem: "brasil" },
+        { nome: "CVCB3", setor: "Turismo", preco: 2.45, dy: 0.0, origem: "brasil" },
+        { nome: "SOMA3", setor: "Varejo", preco: 6.85, dy: 0.0, origem: "brasil" },
+        { nome: "VIVA3", setor: "Varejo", preco: 25.90, dy: 1.5, origem: "brasil" },
+        
+        // Fundos Imobiliários Brasileiros
+        { nome: "MXRF11", setor: "FII - Crédito", preco: 9.87, dy: 11.2, origem: "brasil" },
+        { nome: "HGLG11", setor: "FII - Logística", preco: 158.40, dy: 7.8, origem: "brasil" },
+        { nome: "KNRI11", setor: "FII - Logística", preco: 125.60, dy: 8.4, origem: "brasil" },
+        { nome: "VISC11", setor: "FII - Híbrido", preco: 97.35, dy: 9.6, origem: "brasil" },
+        { nome: "BRCR11", setor: "FII - Corporativo", preco: 85.20, dy: 10.1, origem: "brasil" },
+        { nome: "IRDM11", setor: "FII - Desenvolvimento", preco: 96.50, dy: 11.0, origem: "brasil" },
+        { nome: "XPLG11", setor: "FII - Logística", preco: 98.70, dy: 9.3, origem: "brasil" },
+        { nome: "HFOF11", setor: "FII - FoF", preco: 78.40, dy: 12.2, origem: "brasil" },
+        { nome: "GGRC11", setor: "FII - Shoppings", preco: 84.90, dy: 8.7, origem: "brasil" },
+        { nome: "VINO11", setor: "FII - Escritórios", preco: 44.20, dy: 10.5, origem: "brasil" },
+        { nome: "BBPO11", setor: "FII - Logística", preco: 135.70, dy: 7.9, origem: "brasil" },
+        { nome: "BTCI11", setor: "FII - Crédito", preco: 82.30, dy: 13.2, origem: "brasil" },
+        { nome: "CPTS11", setor: "FII - Shoppings", preco: 80.15, dy: 9.1, origem: "brasil" },
+        { nome: "TRXF11", setor: "FII - Híbrido", preco: 113.20, dy: 10.3, origem: "brasil" },
+        { nome: "HSML11", setor: "FII - Logística", preco: 89.50, dy: 8.5, origem: "brasil" },
+        { nome: "LVBI11", setor: "FII - FoF", preco: 74.30, dy: 11.8, origem: "brasil" },
+        { nome: "RBRR11", setor: "FII - Crédito", preco: 68.90, dy: 12.5, origem: "brasil" },
+        { nome: "RBRL11", setor: "FII - Logística", preco: 92.40, dy: 8.9, origem: "brasil" }
+    ];
+
+    // Empresas Internacionais (EUA + Mundo)
+    const empresasInternacional = [
+        // Big Tech
+        { nome: "AAPL", setor: "Tecnologia", preco: 175.50, dy: 0.55, origem: "internacional", moeda: "USD" },
+        { nome: "MSFT", setor: "Tecnologia", preco: 420.30, dy: 0.85, origem: "internacional", moeda: "USD" },
+        { nome: "NVDA", setor: "Semiconductores", preco: 890.20, dy: 0.03, origem: "internacional", moeda: "USD" },
+        { nome: "GOOGL", setor: "Internet", preco: 142.80, dy: 0.0, origem: "internacional", moeda: "USD" },
+        { nome: "AMZN", setor: "E-commerce", preco: 178.50, dy: 0.0, origem: "internacional", moeda: "USD" },
+        { nome: "META", setor: "Redes Sociais", preco: 485.60, dy: 0.4, origem: "internacional", moeda: "USD" },
+        { nome: "TSLA", setor: "Automóveis", preco: 175.20, dy: 0.0, origem: "internacional", moeda: "USD" },
+        { nome: "NFLX", setor: "Streaming", preco: 620.40, dy: 0.0, origem: "internacional", moeda: "USD" },
+        
+        // Bancos e Financeiro
+        { nome: "JPM", setor: "Banco", preco: 195.40, dy: 2.5, origem: "internacional", moeda: "USD" },
+        { nome: "BAC", setor: "Banco", preco: 37.80, dy: 2.8, origem: "internacional", moeda: "USD" },
+        { nome: "WFC", setor: "Banco", preco: 57.20, dy: 2.6, origem: "internacional", moeda: "USD" },
+        { nome: "C", setor: "Banco", preco: 62.30, dy: 3.2, origem: "internacional", moeda: "USD" },
+        { nome: "GS", setor: "Banco Investimento", preco: 405.60, dy: 2.4, origem: "internacional", moeda: "USD" },
+        { nome: "V", setor: "Financeiro", preco: 275.80, dy: 0.75, origem: "internacional", moeda: "USD" },
+        { nome: "MA", setor: "Financeiro", preco: 468.90, dy: 0.6, origem: "internacional", moeda: "USD" },
+        { nome: "AXP", setor: "Financeiro", preco: 225.30, dy: 1.3, origem: "internacional", moeda: "USD" },
+        
+        // Saúde
+        { nome: "JNJ", setor: "Saúde", preco: 155.30, dy: 3.1, origem: "internacional", moeda: "USD" },
+        { nome: "PFE", setor: "Farmacêutica", preco: 27.50, dy: 5.8, origem: "internacional", moeda: "USD" },
+        { nome: "MRK", setor: "Farmacêutica", preco: 125.80, dy: 2.6, origem: "internacional", moeda: "USD" },
+        { nome: "ABBV", setor: "Farmacêutica", preco: 178.20, dy: 3.5, origem: "internacional", moeda: "USD" },
+        { nome: "UNH", setor: "Saúde", preco: 490.50, dy: 1.4, origem: "internacional", moeda: "USD" },
+        
+        // Consumo
+        { nome: "WMT", setor: "Varejo", preco: 60.80, dy: 1.4, origem: "internacional", moeda: "USD" },
+        { nome: "PG", setor: "Consumo", preco: 162.50, dy: 2.4, origem: "internacional", moeda: "USD" },
+        { nome: "KO", setor: "Bebidas", preco: 62.30, dy: 3.0, origem: "internacional", moeda: "USD" },
+        { nome: "PEP", setor: "Bebidas", preco: 172.30, dy: 2.9, origem: "internacional", moeda: "USD" },
+        { nome: "COST", setor: "Varejo", preco: 740.50, dy: 0.6, origem: "internacional", moeda: "USD" },
+        { nome: "MCD", setor: "Alimentos", preco: 285.20, dy: 2.2, origem: "internacional", moeda: "USD" },
+        { nome: "NKE", setor: "Calçados", preco: 92.80, dy: 1.5, origem: "internacional", moeda: "USD" },
+        { nome: "SBUX", setor: "Café", preco: 91.40, dy: 2.1, origem: "internacional", moeda: "USD" },
+        
+        // Energia
+        { nome: "XOM", setor: "Petróleo", preco: 118.40, dy: 3.2, origem: "internacional", moeda: "USD" },
+        { nome: "CVX", setor: "Petróleo", preco: 158.70, dy: 3.5, origem: "internacional", moeda: "USD" },
+        { nome: "COP", setor: "Petróleo", preco: 128.90, dy: 3.1, origem: "internacional", moeda: "USD" },
+        { nome: "NEE", setor: "Energia", preco: 70.40, dy: 2.8, origem: "internacional", moeda: "USD" },
+        
+        // Semiconductores e Tecnologia
+        { nome: "CRM", setor: "Software", preco: 305.20, dy: 0.55, origem: "internacional", moeda: "USD" },
+        { nome: "ADBE", setor: "Software", preco: 490.30, dy: 0.0, origem: "internacional", moeda: "USD" },
+        { nome: "ORCL", setor: "Banco de Dados", preco: 125.60, dy: 1.3, origem: "internacional", moeda: "USD" },
+        { nome: "INTC", setor: "Semiconductores", preco: 42.80, dy: 1.2, origem: "internacional", moeda: "USD" },
+        { nome: "AMD", setor: "Semiconductores", preco: 168.40, dy: 0.0, origem: "internacional", moeda: "USD" },
+        { nome: "TXN", setor: "Semiconductores", preco: 175.30, dy: 2.5, origem: "internacional", moeda: "USD" },
+        { nome: "QCOM", setor: "Semiconductores", preco: 168.90, dy: 2.0, origem: "internacional", moeda: "USD" },
+        { nome: "AVGO", setor: "Semiconductores", preco: 1350.00, dy: 1.4, origem: "internacional", moeda: "USD" },
+        
+        // Telecomunicações
+        { nome: "T", setor: "Telecom", preco: 17.50, dy: 6.4, origem: "internacional", moeda: "USD" },
+        { nome: "VZ", setor: "Telecom", preco: 40.20, dy: 6.6, origem: "internacional", moeda: "USD" },
+        { nome: "TMUS", setor: "Telecom", preco: 163.80, dy: 1.1, origem: "internacional", moeda: "USD" },
+        
+        // Industriais
+        { nome: "BA", setor: "Aeroespacial", preco: 185.60, dy: 0.0, origem: "internacional", moeda: "USD" },
+        { nome: "CAT", setor: "Maquinário", preco: 365.20, dy: 1.5, origem: "internacional", moeda: "USD" },
+        { nome: "GE", setor: "Industrial", preco: 158.40, dy: 0.3, origem: "internacional", moeda: "USD" },
+        { nome: "HON", setor: "Industrial", preco: 205.30, dy: 2.0, origem: "internacional", moeda: "USD" },
+        { nome: "UPS", setor: "Logística", preco: 145.60, dy: 4.5, origem: "internacional", moeda: "USD" }
+    ];
+
+    const todosAtivos = [...empresasBrasil, ...empresasInternacional];
+    
+    let carteira = JSON.parse(localStorage.getItem("carteiraX")) || [];
+    let favoritos = JSON.parse(localStorage.getItem("favoritosX")) || [];
+    let filtroAtual = "todos";
+    let termoBuscaAtual = "";
+
+    // Elementos DOM
+    const nomeInput = document.getElementById("nome");
+    const valorInput = document.getElementById("valor");
+    const precoInput = document.getElementById("preco");
+    const dyInput = document.getElementById("dy");
+    const tipoSelect = document.getElementById("tipo");
+    const totalDiv = document.getElementById("total");
+    const carteiraDiv = document.getElementById("carteira");
+    const sugestoesDiv = document.getElementById("sugestoes");
+    const buscaInput = document.getElementById("busca");
+    const statsInfo = document.getElementById("statsInfo");
+
+    function salvarStorage() {
+        localStorage.setItem("carteiraX", JSON.stringify(carteira));
+        localStorage.setItem("favoritosX", JSON.stringify(favoritos));
+    }
+
+    function calcularRendimentos(valorInvestido, dyPercentual) {
+        let rendimentoAnual = valorInvestido * (dyPercentual / 100);
+        let rendimentoMensal = rendimentoAnual / 12;
+        return { anual: rendimentoAnual, mensal: rendimentoMensal };
+    }
+
+    function adicionarInvestimento() {
+        let nome = nomeInput.value.trim().toUpperCase();
+        let valor = parseFloat(valorInput.value);
+        let preco = parseFloat(precoInput.value);
+        let dy = parseFloat(dyInput.value);
+        let tipo = tipoSelect.value;
+
+        if (!nome || isNaN(valor) || isNaN(preco) || isNaN(dy) || valor <= 0 || preco <= 0 || dy <= 0) {
+            alert("Preencha todos os campos corretamente!");
+            return;
+        }
+
+        const { mensal, anual } = calcularRendimentos(valor, dy);
+
+        carteira.push({
+            id: Date.now() + Math.random(),
+            nome: nome,
+            valorInvestido: valor,
+            precoCota: preco,
+            dy: dy,
+            rendimentoMensal: mensal,
+            rendimentoAnual: anual,
+            tipoExibicao: tipo
+        });
+
+        salvarStorage();
+        atualizarCarteiraUI();
+        nomeInput.value = "";
+        valorInput.value = "";
+        precoInput.value = "";
+        dyInput.value = "";
+    }
+
+    function removerAtivo(id) {
+        carteira = carteira.filter(item => item.id !== id);
+        salvarStorage();
+        atualizarCarteiraUI();
+    }
+
+    function atualizarCarteiraUI() {
+        if (carteira.length === 0) {
+            carteiraDiv.innerHTML = `<div class="empty-state">📭 Nenhum investimento. Adicione ativos acima!</div>`;
+            totalDiv.innerHTML = "";
+            return;
+        }
+
+        let totalMensal = 0;
+        let totalAnual = 0;
+        let html = "";
+
+        carteira.forEach(item => {
+            totalMensal += item.rendimentoMensal;
+            totalAnual += item.rendimentoAnual;
+            const valorExibido = item.tipoExibicao === "mensal" ? item.rendimentoMensal : item.rendimentoAnual;
+            const rotulo = item.tipoExibicao === "mensal" ? "💰 Mensal" : "📅 Anual";
+
+            html += `
+                <div class="empresa-item">
+                    <div class="info-left">
+                        <strong>${item.nome}</strong>
+                        <div class="info-details">
+                            💵 Investido: R$ ${item.valorInvestido.toFixed(2)} | 
+                            📈 Cota: R$ ${item.precoCota.toFixed(2)} | 
+                            <span class="dy-badge">DY ${item.dy}%</span>
+                        </div>
+                    </div>
+                    <div class="info-right">
+                        <div>${rotulo}: <strong style="color:#22c55e">R$ ${valorExibido.toFixed(2)}</strong></div>
+                        <button class="remove-btn" onclick="removerAtivo(${item.id})">🗑️ Remover</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        carteiraDiv.innerHTML = html;
+        totalDiv.innerHTML = `
+            <div class="total-values">
+                <div>📆 RENDIMENTO MENSAL <span>R$ ${totalMensal.toFixed(2)}</span></div>
+                <div>📈 RENDIMENTO ANUAL <span>R$ ${totalAnual.toFixed(2)}</span></div>
+            </div>
+            <div style="margin-top: 12px; font-size: 0.8rem;">💰 Projeção baseada no DY informado</div>
+        `;
+    }
+
+    function renderizarSugestoes() {
+        let filtrados = [...todosAtivos];
+        
+        if (filtroAtual === "brasil") {
+            filtrados = filtrados.filter(a => a.origem === "brasil");
+        } else if (filtroAtual === "internacional") {
+            filtrados = filtrados.filter(a => a.origem === "internacional");
+        }
+        
+        if (termoBuscaAtual.trim().length > 0) {
+            const busca = termoBuscaAtual.toUpperCase();
+            filtrados = filtrados.filter(a => a.nome.includes(busca));
+        }
+        
+        filtrados.sort((a,b) => b.dy - a.dy);
+        
+        if (filtrados.length === 0) {
+            sugestoesDiv.innerHTML = `<div class="empty-state">🔍 Nenhum ativo encontrado. Tente outro termo.</div>`;
+            statsInfo.innerHTML = "";
+            return;
+        }
+        
+        let html = "";
+        filtrados.forEach(ativo => {
+            const isFav = favoritos.includes(ativo.nome);
+            const rendRef = calcularRendimentos(1000, ativo.dy);
+            const origemLabel = ativo.origem === "brasil" ? "🇧🇷 Brasil" : "🌎 Internacional";
+            const moedaSimbolo = ativo.moeda === 'USD' ? 'US$' : 'R$';
+            
+            html += `
+                <div class="suggestion-card" onclick="selecionarAtivo('${ativo.nome}', ${ativo.preco}, ${ativo.dy})">
+                    <div>
+                        <strong style="font-size:1.1rem;">${ativo.nome}</strong>
+                        <span class="origin-badge ${ativo.origem === 'internacional' ? 'internacional' : ''}">${origemLabel}</span><br>
+                        <span style="font-size:0.7rem;">${ativo.setor}</span><br>
+                        <span>💰 ${moedaSimbolo} ${ativo.preco.toFixed(2)}</span>
+                        <span style="color:#86efac;"> | DY ${ativo.dy}%</span><br>
+                        <span style="font-size:0.7rem;">💵 R$ ${rendRef.mensal.toFixed(2)}/mês (R$1k)</span>
+                    </div>
+                    <div>
+                        <button class="fav-star" onclick="event.stopPropagation(); toggleFavorito('${ativo.nome}')">
+                            ${isFav ? "⭐" : "☆"}
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+        
+        sugestoesDiv.innerHTML = html;
+        const dyMedio = filtrados.reduce((s,a) => s + a.dy, 0) / filtrados.length;
+        statsInfo.innerHTML = `📊 Mostrando ${filtrados.length} ativos | DY médio: ${dyMedio.toFixed(1)}%`;
+    }
+
+    function selecionarAtivo(nome, preco, dy) {
+        nomeInput.value = nome;
+        precoInput.value = preco;
+        dyInput.value = dy;
+        document.querySelector('.card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleFavorito(nome) {
+        if (favoritos.includes(nome)) {
+            favoritos = favoritos.filter(f => f !== nome);
+        } else {
+            favoritos.push(nome);
+        }
+        salvarStorage();
+        renderizarSugestoes();
+    }
+
+    function filtrarPorBusca() {
+        termoBuscaAtual = buscaInput.value;
+        renderizarSugestoes();
+    }
+
+    function setFiltro(filtro, elemento) {
+        filtroAtual = filtro;
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        if (elemento) elemento.classList.add('active');
+        renderizarSugestoes();
+    }
+    
+    function resetBusca() {
+        buscaInput.value = "";
+        termoBuscaAtual = "";
+        renderizarSugestoes();
+    }
+
+    buscaInput.addEventListener("input", filtrarPorBusca);
+    
+    atualizarCarteiraUI();
+    renderizarSugestoes();
+    
+    window.adicionarInvestimento = adicionarInvestimento;
+    window.removerAtivo = removerAtivo;
+    window.selecionarAtivo = selecionarAtivo;
+    window.toggleFavorito = toggleFavorito;
+    window.resetBusca = resetBusca;
+    window.setFiltro = setFiltro;
+</script>
+</body>
+</html>
+```
